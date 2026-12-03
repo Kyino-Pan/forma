@@ -53,7 +53,7 @@ flowchart LR
 
 These root files are packaged inside the `forma-3d` npm tarball and tuned for coding agents:
 
-- [`SKILL.md`](../SKILL.md): Drop-in agent skill with four smoke-tested `Forma-Pipe` recipes.
+- [`SKILL.md`](../SKILL.md): Drop-in agent skill with five smoke-tested `Forma-Pipe` recipes.
 - [`AGENTS.md`](../AGENTS.md): Compact agent workflow rules and CLI/MCP invocation guide.
 - [`llms.txt`](../llms.txt): Self-contained machine-readable language cheat sheet and repository index.
 - [`grammar/forma_pipe.gbnf`](../grammar/forma_pipe.gbnf): Formal GBNF grammar for constrained local-LLM decoding.

@@ -176,10 +176,20 @@ section(flange, 0.0)
   assert.equal(badFlagCode, 2, "unknown flag must exit with code 2");
   console.log("PASS 3/5: CLI bin/forma.mjs (eval --strict, --unit mm, exit codes, .glb/.png/.svg)");
 
-  // 3. Test every recipe inside SKILL.md via npm WASM CLI
+  // 3. Test every recipe inside SKILL.md via npm WASM CLI + verify packaged docs/llms.txt links (#102, #103)
   const skillMd = readFileSync(join(ROOT, "SKILL.md"), "utf-8");
   const recipes = [...skillMd.matchAll(/```forma\n([\s\S]*?)\n```/g)].map((m) => m[1]);
-  assert.ok(recipes.length >= 4, "SKILL.md has >=4 recipes");
+  assert.equal(recipes.length, 5, "SKILL.md has 5 recipes");
+  const docsReadme = readFileSync(join(ROOT, "docs", "README.md"), "utf-8");
+  assert.ok(docsReadme.includes("five smoke-tested `Forma-Pipe` recipes"), "docs/README.md recipe count matches SKILL.md");
+  const pkgJson = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf-8"));
+  assert.ok(pkgJson.files.includes("docs/"), "package.json files must include docs/ so llms.txt links resolve");
+  const llmsTxt = readFileSync(join(ROOT, "llms.txt"), "utf-8");
+  const docsLinks = [...llmsTxt.matchAll(/\]\((docs\/[^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(docsLinks.length >= 6, "llms.txt links docs/ pages");
+  for (const rel of docsLinks) {
+    assert.ok(statSync(join(ROOT, rel)).isFile(), `llms.txt link target missing: ${rel}`);
+  }
   for (let i = 0; i < recipes.length; i++) {
     const out = execFileSync(process.execPath, [cli, "eval", "--strict"], {
       input: recipes[i],

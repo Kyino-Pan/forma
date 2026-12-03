@@ -44,6 +44,7 @@
   "files": [
     "bin/",
     "lib/",
+    "docs/",
     "wasm/forma.wasm",
     "grammar/forma_pipe.gbnf",
     "SKILL.md",
