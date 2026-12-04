@@ -101,7 +101,7 @@ pub fn eval_nurbs_3d(ctrl: &[Vec3], weights: Option<&[f64]>, degree: usize, segs
     Ok(out)
 }
 
-pub(crate) fn poly_area_2d(pts: &[(f64, f64)]) -> f64 {
+pub fn poly_area_2d(pts: &[(f64, f64)]) -> f64 {
     let n = pts.len();
     let mut a = 0.0;
     for i in 0..n {
@@ -202,7 +202,7 @@ fn ear_clip_2d(poly: &[(f64, f64)], indices: &[usize]) -> Vec<[usize; 3]> {
 }
 
 /// Ray-casting point-in-polygon test in 2D (even-odd rule).
-pub(crate) fn pt_in_poly_2d(p: (f64, f64), poly: &[(f64, f64)]) -> bool {
+pub fn pt_in_poly_2d(p: (f64, f64), poly: &[(f64, f64)]) -> bool {
     let n = poly.len();
     let mut inside = false;
     let mut j = n.saturating_sub(1);
@@ -223,7 +223,7 @@ pub(crate) fn pt_in_poly_2d(p: (f64, f64), poly: &[(f64, f64)]) -> bool {
 
 /// Triangulate a CCW 2D outer polygon with zero or more CW inner holes, returning
 /// triangle index triples using the caller's mesh vertex indices.
-pub(crate) fn triangulate_polygon_with_holes_2d(
+pub fn triangulate_polygon_with_holes_2d(
     outer_pts: &[(f64, f64)],
     outer_idx: &[usize],
     holes: &[(Vec<(f64, f64)>, Vec<usize>)],

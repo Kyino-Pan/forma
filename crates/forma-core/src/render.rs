@@ -747,7 +747,7 @@ impl BitWriter {
 
 /// Zero-dependency pure-Rust L1-streaming PNG encoder (2-row ring buffer = ~3 KB instead of 786 KB!).
 /// Combines PNG Sub-filter + RFC 1951 Fixed-Huffman LZ77/RLE + incremental Adler-32 in one L1-hot pass.
-fn encode_png_rgb(w: u32, h: u32, rgb: &[u8]) -> Vec<u8> {
+pub fn encode_png_rgb(w: u32, h: u32, rgb: &[u8]) -> Vec<u8> {
     let row_len = (w as usize) * 3;
     let stride = 1 + row_len;
     let raw_len = (h as usize) * stride;

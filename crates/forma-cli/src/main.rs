@@ -7,6 +7,8 @@
 //!   forma spec [--dialect pipe|compact] [--topic TOPIC] [--gbnf]
 //!   forma version | --version | -V
 
+mod asset_scene;
+
 use forma_core::{LintOptions, Scene, Unit};
 use forma_lang::{eval_script, spec_topic, Dialect, SPEC_COMPACT, SPEC_PIPE, SPEC_PIPE_GBNF};
 use std::io::{self, Read};
@@ -25,6 +27,7 @@ fn print_help() {
            forma render [--scene] [--size 512] [--view quad|front|back|right|left|top|iso] --out preview.png [file|-]\n\
            forma draw [--scene] --out blueprint.svg [file|-]\n\
            forma spec [--dialect pipe|compact] [--topic TOPIC] [--gbnf]\n\
+           forma scene INPUT.glb [--check] [--node NAME] [--out OUTPUT.glb] (see forma scene --help)\n\
            forma version | --version | -V\n\
            forma --help\n\
          \n\
@@ -113,6 +116,13 @@ fn main() {
                         Dialect::Compact => SPEC_COMPACT,
                     }
                 );
+            }
+            return;
+        }
+        "scene" => {
+            if let Err(e) = asset_scene::run(&args[1..]) {
+                eprintln!("ERR: {e}");
+                process::exit(1);
             }
             return;
         }
