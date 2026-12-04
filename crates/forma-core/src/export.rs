@@ -10,7 +10,7 @@ use std::path::Path;
 
 /// Compute deterministic triplanar box UV coordinates for vertex `p` on a face with normal `n`.
 #[inline]
-fn triplanar_uv(p: Vec3, n: Vec3) -> [f32; 2] {
+pub fn triplanar_uv(p: Vec3, n: Vec3) -> [f32; 2] {
     let ax = n.x.abs();
     let ay = n.y.abs();
     let az = n.z.abs();

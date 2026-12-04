@@ -19,6 +19,22 @@ Forma replaces headless Blender's 3D mesh modeling, boolean, and studio-preview 
 
 ---
 
+## Native GLB scene editing
+
+Build the standalone CLI with `cargo build --locked --profile scene-release -p forma-cli`. The executable is `target/scene-release/forma`.
+
+```sh
+forma scene cast.glb --check --out roundtrip.glb
+forma scene cast.glb --render front.png --size 768
+forma scene cast.glb --node "Actor" --move 0.1,0,0 --out moved.glb
+forma scene cast.glb --node "Actor" --subdivide 1 --out smooth.glb
+forma scene cast.glb --node "Actor" --cut cutter.forma --out cut.glb
+```
+
+Running `forma scene cast.glb` lists names, node indices and triangle counts. Select a unique name or use an index such as `--node '#7'`. A group with one mesh descendant can be selected by its parent name. Translation is relative to the selected node’s parent, in Forma Z-up axes. A cutter is a closed solid defined by the last part in a regular Forma-Pipe script, evaluated in the mesh node’s **local Z-up coordinates**, before its glTF node transform. `--union` and `--intersect` take the same cutter input. Subdivision accepts one or two Catmull–Clark levels, up to two million output quads.
+
+Scene export retains embedded images, material bindings, node transforms and the original compressed streams of untouched meshes. Editing a shared mesh detaches the selected instance. Static, single-primitive triangle meshes with position, normal and first UV attributes support geometry edits, including the meshopt-compressed and quantized streams used by glTF preview assets. The native front PNG samples embedded JPEG base color or a solid color. View the exported GLB in a PBR viewer for normal maps, metallic/roughness, and scene lighting.
+
 ## Features
 
 - **Declarative `Forma-Pipe` Language:** Chain primitives and ops cleanly (`box | bevel | shell | cut`) with semantic selectors (`vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `top`, `sides`)—zero fragile integer vertex indices.

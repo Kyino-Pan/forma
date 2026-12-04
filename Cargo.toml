@@ -33,3 +33,9 @@ inherits = "release"
 lto = true
 codegen-units = 1
 strip = "symbols"
+
+# Size-optimized standalone CLI, including native scene preview and editing.
+[profile.scene-release]
+inherits = "static-release"
+opt-level = "s"
+panic = "abort"

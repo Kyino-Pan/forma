@@ -1450,6 +1450,9 @@ fn catmull_clark_step(mesh: &PolyMesh, crease_cos: Option<f64>, op_id: u32) -> P
     for (fi, f) in mesh.faces.iter().enumerate() {
         let fp_idx = face_pt_base + fi;
         let k = f.verts.len();
+        let uv_center = (k > 0 && f.uvs.len() == k).then(|| {
+            [0, 1].map(|axis| f.uvs.iter().map(|uv| uv[axis]).sum::<f32>() / k as f32)
+        });
         for ci in 0..k {
             let v_curr = f.verts[ci];
             let v_next = f.verts[(ci + 1) % k];
@@ -1474,6 +1477,17 @@ fn catmull_clark_step(mesh: &PolyMesh, crease_cos: Option<f64>, op_id: u32) -> P
             let mut nf = Face::new(smallvec![v_curr, e_next, fp_idx, e_prev], f.lineage, op_id);
             nf.tags = f.tags.clone();
             nf.mat_id = f.mat_id;
+            if let Some(center) = uv_center {
+                let cur = f.uvs[ci];
+                let next = f.uvs[(ci + 1) % k];
+                let prev = f.uvs[(ci + k - 1) % k];
+                nf.uvs = vec![
+                    cur,
+                    [0, 1].map(|a| (cur[a] + next[a]) * 0.5),
+                    center,
+                    [0, 1].map(|a| (cur[a] + prev[a]) * 0.5),
+                ];
+            }
             out.faces.push(nf);
         }
     }

@@ -170,7 +170,7 @@ pub fn read_stl_bytes(bytes: &[u8]) -> Result<PolyMesh, String> {
     Ok(mesh)
 }
 
-fn mat4_identity() -> [[f64; 4]; 4] {
+pub fn mat4_identity() -> [[f64; 4]; 4] {
     [
         [1.0, 0.0, 0.0, 0.0],
         [0.0, 1.0, 0.0, 0.0],
@@ -179,7 +179,7 @@ fn mat4_identity() -> [[f64; 4]; 4] {
     ]
 }
 
-fn mat4_mul(a: &[[f64; 4]; 4], b: &[[f64; 4]; 4]) -> [[f64; 4]; 4] {
+pub fn mat4_mul(a: &[[f64; 4]; 4], b: &[[f64; 4]; 4]) -> [[f64; 4]; 4] {
     let mut out = [[0.0; 4]; 4];
     for r in 0..4 {
         for c in 0..4 {
@@ -189,7 +189,7 @@ fn mat4_mul(a: &[[f64; 4]; 4], b: &[[f64; 4]; 4]) -> [[f64; 4]; 4] {
     out
 }
 
-fn mat4_transform_pt(m: &[[f64; 4]; 4], p: Vec3) -> Vec3 {
+pub fn mat4_transform_pt(m: &[[f64; 4]; 4], p: Vec3) -> Vec3 {
     Vec3::new(
         m[0][0] * p.x + m[0][1] * p.y + m[0][2] * p.z + m[0][3],
         m[1][0] * p.x + m[1][1] * p.y + m[1][2] * p.z + m[1][3],
@@ -203,7 +203,7 @@ fn mat4_det3(m: &[[f64; 4]; 4]) -> f64 {
         + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
 }
 
-fn node_local_matrix(node: &Value) -> [[f64; 4]; 4] {
+pub fn node_local_matrix(node: &Value) -> [[f64; 4]; 4] {
     if let Some(arr) = node.get("matrix").and_then(|v| v.as_array()) {
         if arr.len() == 16 {
             // glTF column-major matrix
